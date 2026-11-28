@@ -1,6 +1,6 @@
 """
 Generate Comprehensive Submission Document (DOCX & PDF)
-Candidate: Pratik Verma
+Candidate: Pratik Kumar Verma
 Task: Automated Teaching Annotation System (Physics Wallah Screening Assignment)
 """
 
@@ -48,7 +48,7 @@ def create_docx(output_path):
     contact_table = doc.add_table(rows=6, cols=2)
     contact_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     contact_data = [
-        ("Candidate Name", "Pratik Verma"),
+        ("Candidate Name", "Pratik Kumar Verma"),
         ("Role Applied", "AI Intern (PhysicsWallah)"),
         ("Email", "Pratik.varma.sot25@gmail.com"),
         ("Phone", "+91 6393039616"),
@@ -284,7 +284,7 @@ def create_pdf(output_path):
     # Candidate Contact Information Box
     story.append(Paragraph("1. Candidate Information & Contact Details", h1_style))
     contact_data = [
-        [Paragraph("<b>Candidate Name:</b>", table_cell_bold), Paragraph("Pratik Verma", table_cell_style),
+        [Paragraph("<b>Candidate Name:</b>", table_cell_bold), Paragraph("Pratik Kumar Verma", table_cell_style),
          Paragraph("<b>Role Applied:</b>", table_cell_bold), Paragraph("AI Intern (PhysicsWallah)", table_cell_style)],
         [Paragraph("<b>Email:</b>", table_cell_bold), Paragraph("<a href='mailto:Pratik.varma.sot25@gmail.com'>Pratik.varma.sot25@gmail.com</a>", table_cell_url),
          Paragraph("<b>Phone:</b>", table_cell_bold), Paragraph("+91 6393039616", table_cell_style)],
@@ -409,7 +409,12 @@ def create_pdf(output_path):
     print(f"Saved PDF to {output_path}")
 
 if __name__ == "__main__":
-    out_docx = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Verma.docx"
-    out_pdf = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Verma.pdf"
-    create_docx(out_docx)
-    create_pdf(out_pdf)
+    out_docx_new = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Kumar_Verma.docx"
+    out_pdf_new = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Kumar_Verma.pdf"
+    out_docx_old = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Verma.docx"
+    out_pdf_old = "/Users/pratikverma/pw-annotation-system/PW_Screening_Assignment_Submission_Pratik_Verma.pdf"
+    
+    create_docx(out_docx_new)
+    create_pdf(out_pdf_new)
+    create_docx(out_docx_old)
+    create_pdf(out_pdf_old)
