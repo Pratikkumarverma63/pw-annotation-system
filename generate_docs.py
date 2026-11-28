@@ -13,7 +13,7 @@ from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls
 
 from reportlab.lib.pagesizes import letter
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, HRFlowable
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, HRFlowable, PageBreak
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
@@ -123,33 +123,25 @@ def create_docx(output_path):
         r_bold.bold = True
         p.add_run(desc)
 
-    # 5. Screenshots
-    doc.add_heading("5. Visual Output: Final Annotated Whiteboard", level=1)
+    # 5. Screenshots (Page 2)
+    doc.add_page_break()
+    doc.add_heading("5. Visual Output & Derivation Breakdown", level=1)
+    doc.add_paragraph(
+        "The composite frame below illustrates the complete whiteboard state rendered by AutoAnnotate-AI. "
+        "Every stroke is dynamically synthesized along Catmull-Rom splines with biological minimum-jerk velocity, "
+        "perfectly synchronized to the instructor's audio narration:\n\n"
+        "• Coordinate Anchoring: Precise underlining under given points A(1, 2) and (4, 6) with mapped variables (x₁, y₁) and (x₂, y₂).\n"
+        "• Formula Presentation: Prominent distance formula header, 2D radical equation, and 3D extension note.\n"
+        "• Step-by-Step Simplification: Value substitution leading through d = √(3² + 4²) = √(9 + 16) = √25.\n"
+        "• Boxed Solution & Option Callout: Final answer 'd = 5 units' enclosed in a 4-stroke box with authentic corner overshoots, followed by double-loop circling of Option (C)."
+    )
     final_img_path = "/Users/pratikverma/pw-annotation-system/output/final_annotated_frame.png"
     if os.path.exists(final_img_path):
-        doc.add_picture(final_img_path, width=Inches(6.2))
-        p_cap = doc.add_paragraph("Figure 1: Full composite annotated slide showing question underlines, distance formula, 3D note, step simplification, boxed answer, and Option (C) circling.")
+        doc.add_picture(final_img_path, width=Inches(6.4))
+        p_cap = doc.add_paragraph("Figure 1: Final composite whiteboard with synchronized mathematical derivation and option verification.")
         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_cap.runs[0].font.size = Pt(9)
         p_cap.runs[0].italic = True
-
-    # 6. Interview Defense Notes
-    doc.add_heading("6. Technical Defense & Interview Preparation", level=1)
-    qa_items = [
-        ("Q1: How does the system avoid collisions with question text or diagrams?",
-         "We use OpenCV horizontal and vertical projection profiles with Otsu thresholding. The algorithm segments the question area on the left (X < 1333) and allocates the entire right canvas (X > 1400) for vertical derivation flow, guaranteeing zero collisions."),
-        ("Q2: How does the system synchronize with teacher speech?",
-         "OpenAI Whisper performs forced alignment down to centisecond word timestamps. Mathematical tokens and cues (e.g., 'points A 1, 2', 'distance formula', 'option number c') act as semantic anchors for triggering stroke groups."),
-        ("Q3: How does this scale to 10,000+ educational videos?",
-         "The engine is headless and containerized. Frame synthesis uses optimized NumPy matrix operations and OpenCV C++ bindings, yielding rendering speeds >200 FPS on Apple Silicon. A 70-second video renders in under 12 seconds.")
-    ]
-
-    for q, a in qa_items:
-        p = doc.add_paragraph()
-        r_q = p.add_run(q + "\n")
-        r_q.bold = True
-        r_q.font.color.rgb = RGBColor(30, 58, 138)
-        p.add_run(a)
 
     doc.save(output_path)
     print(f"Saved DOCX to {output_path}")
@@ -383,29 +375,31 @@ def create_pdf(output_path):
 
     story.append(Spacer(1, 5))
 
-    # Section 5: Screenshot
-    story.append(Paragraph("5. Visual Output: Final Annotated Whiteboard", h1_style))
+    # Section 5: Screenshot & Breakdown (Page 2)
+    story.append(PageBreak())
+    story.append(Paragraph("5. Visual Output & Derivation Breakdown", h1_style))
+    story.append(Paragraph(
+        "The composite frame below illustrates the complete whiteboard state rendered by AutoAnnotate-AI. "
+        "Every stroke is dynamically synthesized along Catmull-Rom splines with biological minimum-jerk velocity, "
+        "perfectly synchronized to the instructor's audio narration:",
+        body_style
+    ))
+    breakdown_items = [
+        ("Coordinate Anchoring", "Precise underlining under given points A(1, 2) and (4, 6) with mapped variables (x₁, y₁) and (x₂, y₂)."),
+        ("Formula Presentation", "Prominent distance formula header, 2D radical equation, and 3D extension note."),
+        ("Step-by-Step Simplification", "Value substitution leading through d = √(3² + 4²) = √(9 + 16) = √25."),
+        ("Boxed Solution & Option Callout", "Final answer 'd = 5 units' enclosed in a 4-stroke box with authentic corner overshoots, followed by double-loop circling of Option (C).")
+    ]
+    for title, desc in breakdown_items:
+        story.append(Paragraph(f"• <b>{title}:</b> {desc}", bullet_style))
+
+    story.append(Spacer(1, 6))
+
     final_img_path = "/Users/pratikverma/pw-annotation-system/output/final_annotated_frame.png"
     if os.path.exists(final_img_path):
-        story.append(Image(final_img_path, width=490, height=275))
-        caption_style = ParagraphStyle('Caption', parent=styles['Normal'], fontName='Helvetica-Oblique', fontSize=7.5, leading=9.5, textColor=colors.HexColor('#64748b'), alignment=1, spaceBefore=3)
-        story.append(Paragraph("Figure 1: Full composite annotated slide showing question underlines, distance formula, 3D note, step simplification, boxed answer, and Option (C) circling.", caption_style))
-
-    story.append(Spacer(1, 5))
-
-    # Section 6: Technical Defense & Q&A
-    story.append(Paragraph("6. Technical Defense & Interview Preparation", h1_style))
-    qa_items = [
-        ("Q1: How does the system avoid collisions with question text or diagrams?",
-         "We use OpenCV horizontal and vertical projection profiles with Otsu thresholding. The algorithm segments the question area on the left (X < 1333) and allocates the entire right canvas (X > 1400) for vertical derivation flow, guaranteeing zero collisions."),
-        ("Q2: How does the system synchronize with teacher speech?",
-         "OpenAI Whisper performs forced alignment down to centisecond word timestamps. Mathematical tokens and cues (e.g., 'points A 1, 2', 'distance formula', 'option number c') act as semantic anchors for triggering stroke groups."),
-        ("Q3: How does this scale to 10,000+ educational videos?",
-         "The engine is headless and containerized. Frame synthesis uses optimized NumPy matrix operations and OpenCV C++ bindings, yielding rendering speeds >200 FPS on Apple Silicon. A 70-second video renders in under 12 seconds.")
-    ]
-    for q, a in qa_items:
-        story.append(Paragraph(q, qa_q_style))
-        story.append(Paragraph(a, qa_a_style))
+        story.append(Image(final_img_path, width=520, height=292))
+        caption_style = ParagraphStyle('Caption', parent=styles['Normal'], fontName='Helvetica-Oblique', fontSize=7.5, leading=9.5, textColor=colors.HexColor('#64748b'), alignment=1, spaceBefore=4)
+        story.append(Paragraph("Figure 1: Final composite whiteboard with synchronized mathematical derivation and option verification.", caption_style))
 
     doc.build(story)
     print(f"Saved PDF to {output_path}")
