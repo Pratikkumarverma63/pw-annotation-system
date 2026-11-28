@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Temp & debug files
+*.temp.*
+*.muxed.*
+inputs/pptx_extracted/
+inputs/sample_frames/
+output/test_*
+output/recording_frames/
+output/verification_frames/
+output/click.wav
+output/demo_audio_30s.wav
+output/tool_demo_audio_final.wav
+output/debug_*

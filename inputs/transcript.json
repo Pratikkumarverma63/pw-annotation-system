@@ -1,0 +1,1336 @@
+{
+  "text": " Hello students. So, the question reads as find the distance between the points a 1, 2 and 4, 6 options are 3 units, 4 units, 5 units and 6 units. We do that distance between 2 points is given as under root of x 2 minus x 1 whole square plus y 2 minus y 1 whole square. If there is z coordinate, we will also write plus z 2 minus z 1 whole square. So, doing this calculation, we will get x 2 as 4 and we will write as 4 minus 1 whole square plus y 2 is 6. So, we will write as 6 minus 2 whole square. So, d comes out to be under root of 3 square plus 4 square which will be equal to under root of 9 plus 16 which comes out to be under root 25. So, the answer will be d is equal to 5 units. So, option number c will be the answer. Thank you.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 7.34,
+      "text": " Hello students. So, the question reads as find the distance between the points a 1, 2 and",
+      "tokens": [
+        50364,
+        2425,
+        1731,
+        13,
+        407,
+        11,
+        264,
+        1168,
+        15700,
+        382,
+        915,
+        264,
+        4560,
+        1296,
+        264,
+        2793,
+        257,
+        502,
+        11,
+        568,
+        293,
+        50738
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.216545362730284,
+      "compression_ratio": 1.6242424242424243,
+      "no_speech_prob": 0.049794454127550125,
+      "words": [
+        {
+          "word": " Hello",
+          "start": 0.0,
+          "end": 1.1,
+          "probability": 0.7671034336090088
+        },
+        {
+          "word": " students.",
+          "start": 1.1,
+          "end": 1.54,
+          "probability": 0.8981155753135681
+        },
+        {
+          "word": " So,",
+          "start": 2.06,
+          "end": 2.14,
+          "probability": 0.9893572926521301
+        },
+        {
+          "word": " the",
+          "start": 2.16,
+          "end": 2.26,
+          "probability": 0.9927681684494019
+        },
+        {
+          "word": " question",
+          "start": 2.26,
+          "end": 2.64,
+          "probability": 0.9927056431770325
+        },
+        {
+          "word": " reads",
+          "start": 2.64,
+          "end": 2.92,
+          "probability": 0.9209268689155579
+        },
+        {
+          "word": " as",
+          "start": 2.92,
+          "end": 3.38,
+          "probability": 0.9690356254577637
+        },
+        {
+          "word": " find",
+          "start": 3.38,
+          "end": 3.88,
+          "probability": 0.7781539559364319
+        },
+        {
+          "word": " the",
+          "start": 3.88,
+          "end": 4.14,
+          "probability": 0.9909707307815552
+        },
+        {
+          "word": " distance",
+          "start": 4.14,
+          "end": 4.42,
+          "probability": 0.997246503829956
+        },
+        {
+          "word": " between",
+          "start": 4.42,
+          "end": 4.86,
+          "probability": 0.99885094165802
+        },
+        {
+          "word": " the",
+          "start": 4.86,
+          "end": 5.12,
+          "probability": 0.992960512638092
+        },
+        {
+          "word": " points",
+          "start": 5.12,
+          "end": 5.4,
+          "probability": 0.9691763520240784
+        },
+        {
+          "word": " a",
+          "start": 5.4,
+          "end": 5.78,
+          "probability": 0.47142210602760315
+        },
+        {
+          "word": " 1,",
+          "start": 5.78,
+          "end": 6.32,
+          "probability": 0.7075672149658203
+        },
+        {
+          "word": " 2",
+          "start": 6.54,
+          "end": 6.96,
+          "probability": 0.8393108248710632
+        },
+        {
+          "word": " and",
+          "start": 6.96,
+          "end": 7.34,
+          "probability": 0.9539780020713806
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 7.34,
+      "end": 15.72,
+      "text": " 4, 6 options are 3 units, 4 units, 5 units and 6 units. We do that distance between 2 points",
+      "tokens": [
+        50738,
+        1017,
+        11,
+        1386,
+        3956,
+        366,
+        805,
+        6815,
+        11,
+        1017,
+        6815,
+        11,
+        1025,
+        6815,
+        293,
+        1386,
+        6815,
+        13,
+        492,
+        360,
+        300,
+        4560,
+        1296,
+        568,
+        2793,
+        51160
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.216545362730284,
+      "compression_ratio": 1.6242424242424243,
+      "no_speech_prob": 0.049794454127550125,
+      "words": [
+        {
+          "word": " 4,",
+          "start": 7.34,
+          "end": 7.7,
+          "probability": 0.9869404435157776
+        },
+        {
+          "word": " 6",
+          "start": 7.88,
+          "end": 8.32,
+          "probability": 0.9800410270690918
+        },
+        {
+          "word": " options",
+          "start": 8.32,
+          "end": 8.86,
+          "probability": 0.9386059641838074
+        },
+        {
+          "word": " are",
+          "start": 8.86,
+          "end": 9.18,
+          "probability": 0.9865064024925232
+        },
+        {
+          "word": " 3",
+          "start": 9.18,
+          "end": 9.62,
+          "probability": 0.8559916019439697
+        },
+        {
+          "word": " units,",
+          "start": 9.62,
+          "end": 9.94,
+          "probability": 0.9949138164520264
+        },
+        {
+          "word": " 4",
+          "start": 10.1,
+          "end": 10.36,
+          "probability": 0.9961626529693604
+        },
+        {
+          "word": " units,",
+          "start": 10.36,
+          "end": 10.72,
+          "probability": 0.9961175918579102
+        },
+        {
+          "word": " 5",
+          "start": 10.92,
+          "end": 11.12,
+          "probability": 0.9896100759506226
+        },
+        {
+          "word": " units",
+          "start": 11.12,
+          "end": 11.48,
+          "probability": 0.9963962435722351
+        },
+        {
+          "word": " and",
+          "start": 11.48,
+          "end": 11.88,
+          "probability": 0.8913547992706299
+        },
+        {
+          "word": " 6",
+          "start": 11.88,
+          "end": 12.34,
+          "probability": 0.9960379600524902
+        },
+        {
+          "word": " units.",
+          "start": 12.34,
+          "end": 12.64,
+          "probability": 0.9918435215950012
+        },
+        {
+          "word": " We",
+          "start": 13.1,
+          "end": 13.6,
+          "probability": 0.9839518666267395
+        },
+        {
+          "word": " do",
+          "start": 13.6,
+          "end": 13.8,
+          "probability": 0.7365666031837463
+        },
+        {
+          "word": " that",
+          "start": 13.8,
+          "end": 14.04,
+          "probability": 0.9827877283096313
+        },
+        {
+          "word": " distance",
+          "start": 14.04,
+          "end": 14.52,
+          "probability": 0.9807657599449158
+        },
+        {
+          "word": " between",
+          "start": 14.52,
+          "end": 14.94,
+          "probability": 0.9982000589370728
+        },
+        {
+          "word": " 2",
+          "start": 14.94,
+          "end": 15.32,
+          "probability": 0.8124205470085144
+        },
+        {
+          "word": " points",
+          "start": 15.32,
+          "end": 15.72,
+          "probability": 0.9920765161514282
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 15.72,
+      "end": 24.54,
+      "text": " is given as under root of x 2 minus x 1 whole square plus y 2 minus y 1 whole square.",
+      "tokens": [
+        51160,
+        307,
+        2212,
+        382,
+        833,
+        5593,
+        295,
+        2031,
+        568,
+        3175,
+        2031,
+        502,
+        1379,
+        3732,
+        1804,
+        288,
+        568,
+        3175,
+        288,
+        502,
+        1379,
+        3732,
+        13,
+        51608
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.216545362730284,
+      "compression_ratio": 1.6242424242424243,
+      "no_speech_prob": 0.049794454127550125,
+      "words": [
+        {
+          "word": " is",
+          "start": 15.72,
+          "end": 16.08,
+          "probability": 0.996407687664032
+        },
+        {
+          "word": " given",
+          "start": 16.08,
+          "end": 16.34,
+          "probability": 0.9980520009994507
+        },
+        {
+          "word": " as",
+          "start": 16.34,
+          "end": 16.78,
+          "probability": 0.9964151382446289
+        },
+        {
+          "word": " under",
+          "start": 16.78,
+          "end": 17.12,
+          "probability": 0.7666504979133606
+        },
+        {
+          "word": " root",
+          "start": 17.12,
+          "end": 17.34,
+          "probability": 0.6597062349319458
+        },
+        {
+          "word": " of",
+          "start": 17.34,
+          "end": 17.7,
+          "probability": 0.9906255006790161
+        },
+        {
+          "word": " x",
+          "start": 17.7,
+          "end": 18.38,
+          "probability": 0.7430083155632019
+        },
+        {
+          "word": " 2",
+          "start": 18.38,
+          "end": 18.62,
+          "probability": 0.8019394874572754
+        },
+        {
+          "word": " minus",
+          "start": 18.62,
+          "end": 19.08,
+          "probability": 0.9169033169746399
+        },
+        {
+          "word": " x",
+          "start": 19.08,
+          "end": 19.42,
+          "probability": 0.9923707246780396
+        },
+        {
+          "word": " 1",
+          "start": 19.42,
+          "end": 19.78,
+          "probability": 0.9842042326927185
+        },
+        {
+          "word": " whole",
+          "start": 19.78,
+          "end": 20.3,
+          "probability": 0.9798482060432434
+        },
+        {
+          "word": " square",
+          "start": 20.3,
+          "end": 20.6,
+          "probability": 0.9750736355781555
+        },
+        {
+          "word": " plus",
+          "start": 20.6,
+          "end": 21.36,
+          "probability": 0.95211261510849
+        },
+        {
+          "word": " y",
+          "start": 21.36,
+          "end": 22.08,
+          "probability": 0.974079966545105
+        },
+        {
+          "word": " 2",
+          "start": 22.08,
+          "end": 22.34,
+          "probability": 0.9900417327880859
+        },
+        {
+          "word": " minus",
+          "start": 22.34,
+          "end": 22.8,
+          "probability": 0.9963210821151733
+        },
+        {
+          "word": " y",
+          "start": 22.8,
+          "end": 23.2,
+          "probability": 0.9963983297348022
+        },
+        {
+          "word": " 1",
+          "start": 23.2,
+          "end": 23.54,
+          "probability": 0.9896782636642456
+        },
+        {
+          "word": " whole",
+          "start": 23.54,
+          "end": 24.12,
+          "probability": 0.9941598176956177
+        },
+        {
+          "word": " square.",
+          "start": 24.12,
+          "end": 24.54,
+          "probability": 0.9924560785293579
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 2454,
+      "start": 24.54,
+      "end": 30.96,
+      "text": " If there is z coordinate, we will also write plus z 2 minus z 1 whole square. So, doing this",
+      "tokens": [
+        50376,
+        759,
+        456,
+        307,
+        710,
+        15670,
+        11,
+        321,
+        486,
+        611,
+        2464,
+        1804,
+        710,
+        568,
+        3175,
+        710,
+        502,
+        1379,
+        3732,
+        13,
+        407,
+        11,
+        884,
+        341,
+        50684
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1262755274772644,
+      "compression_ratio": 1.740506329113924,
+      "no_speech_prob": 0.056459616869688034,
+      "words": [
+        {
+          "word": " If",
+          "start": 24.54,
+          "end": 25.36,
+          "probability": 0.1507023721933365
+        },
+        {
+          "word": " there",
+          "start": 25.36,
+          "end": 25.56,
+          "probability": 0.9643580317497253
+        },
+        {
+          "word": " is",
+          "start": 25.56,
+          "end": 25.72,
+          "probability": 0.9858938455581665
+        },
+        {
+          "word": " z",
+          "start": 25.72,
+          "end": 25.9,
+          "probability": 0.577254593372345
+        },
+        {
+          "word": " coordinate,",
+          "start": 25.9,
+          "end": 26.34,
+          "probability": 0.7958520650863647
+        },
+        {
+          "word": " we",
+          "start": 26.54,
+          "end": 26.64,
+          "probability": 0.7205778360366821
+        },
+        {
+          "word": " will",
+          "start": 26.64,
+          "end": 26.78,
+          "probability": 0.9386153221130371
+        },
+        {
+          "word": " also",
+          "start": 26.78,
+          "end": 27.04,
+          "probability": 0.9163123965263367
+        },
+        {
+          "word": " write",
+          "start": 27.04,
+          "end": 27.22,
+          "probability": 0.994459867477417
+        },
+        {
+          "word": " plus",
+          "start": 27.22,
+          "end": 27.54,
+          "probability": 0.7345743179321289
+        },
+        {
+          "word": " z",
+          "start": 27.54,
+          "end": 27.78,
+          "probability": 0.9514574408531189
+        },
+        {
+          "word": " 2",
+          "start": 27.78,
+          "end": 28.02,
+          "probability": 0.36047959327697754
+        },
+        {
+          "word": " minus",
+          "start": 28.02,
+          "end": 28.34,
+          "probability": 0.9221809506416321
+        },
+        {
+          "word": " z",
+          "start": 28.34,
+          "end": 28.58,
+          "probability": 0.9911899566650391
+        },
+        {
+          "word": " 1",
+          "start": 28.58,
+          "end": 28.84,
+          "probability": 0.9647529721260071
+        },
+        {
+          "word": " whole",
+          "start": 28.84,
+          "end": 29.16,
+          "probability": 0.9839640259742737
+        },
+        {
+          "word": " square.",
+          "start": 29.16,
+          "end": 29.46,
+          "probability": 0.9835692048072815
+        },
+        {
+          "word": " So,",
+          "start": 30.18,
+          "end": 30.28,
+          "probability": 0.9396162033081055
+        },
+        {
+          "word": " doing",
+          "start": 30.28,
+          "end": 30.64,
+          "probability": 0.968141496181488
+        },
+        {
+          "word": " this",
+          "start": 30.64,
+          "end": 30.96,
+          "probability": 0.9957252740859985
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 2454,
+      "start": 30.96,
+      "end": 41.26,
+      "text": " calculation, we will get x 2 as 4 and we will write as 4 minus 1 whole square plus y 2 is 6.",
+      "tokens": [
+        50684,
+        17108,
+        11,
+        321,
+        486,
+        483,
+        2031,
+        568,
+        382,
+        1017,
+        293,
+        321,
+        486,
+        2464,
+        382,
+        1017,
+        3175,
+        502,
+        1379,
+        3732,
+        1804,
+        288,
+        568,
+        307,
+        1386,
+        13,
+        51208
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1262755274772644,
+      "compression_ratio": 1.740506329113924,
+      "no_speech_prob": 0.056459616869688034,
+      "words": [
+        {
+          "word": " calculation,",
+          "start": 30.96,
+          "end": 31.66,
+          "probability": 0.9977464079856873
+        },
+        {
+          "word": " we",
+          "start": 31.92,
+          "end": 32.08,
+          "probability": 0.9958369731903076
+        },
+        {
+          "word": " will",
+          "start": 32.08,
+          "end": 32.32,
+          "probability": 0.9980469942092896
+        },
+        {
+          "word": " get",
+          "start": 32.32,
+          "end": 32.54,
+          "probability": 0.993436336517334
+        },
+        {
+          "word": " x",
+          "start": 32.54,
+          "end": 33.08,
+          "probability": 0.9202222228050232
+        },
+        {
+          "word": " 2",
+          "start": 33.08,
+          "end": 33.3,
+          "probability": 0.9768157005310059
+        },
+        {
+          "word": " as",
+          "start": 33.3,
+          "end": 33.7,
+          "probability": 0.9673377871513367
+        },
+        {
+          "word": " 4",
+          "start": 33.7,
+          "end": 34.52,
+          "probability": 0.986057460308075
+        },
+        {
+          "word": " and",
+          "start": 34.52,
+          "end": 35.32,
+          "probability": 0.8423315286636353
+        },
+        {
+          "word": " we",
+          "start": 35.32,
+          "end": 35.64,
+          "probability": 0.9930952191352844
+        },
+        {
+          "word": " will",
+          "start": 35.64,
+          "end": 35.8,
+          "probability": 0.9934337139129639
+        },
+        {
+          "word": " write",
+          "start": 35.8,
+          "end": 35.96,
+          "probability": 0.9972443580627441
+        },
+        {
+          "word": " as",
+          "start": 35.96,
+          "end": 36.3,
+          "probability": 0.9930092096328735
+        },
+        {
+          "word": " 4",
+          "start": 36.3,
+          "end": 36.78,
+          "probability": 0.9831163287162781
+        },
+        {
+          "word": " minus",
+          "start": 36.78,
+          "end": 37.28,
+          "probability": 0.9839684963226318
+        },
+        {
+          "word": " 1",
+          "start": 37.28,
+          "end": 37.88,
+          "probability": 0.9927115440368652
+        },
+        {
+          "word": " whole",
+          "start": 37.88,
+          "end": 38.48,
+          "probability": 0.9950944185256958
+        },
+        {
+          "word": " square",
+          "start": 38.48,
+          "end": 38.92,
+          "probability": 0.9967812299728394
+        },
+        {
+          "word": " plus",
+          "start": 38.92,
+          "end": 39.7,
+          "probability": 0.9544869661331177
+        },
+        {
+          "word": " y",
+          "start": 39.7,
+          "end": 40.38,
+          "probability": 0.9198189377784729
+        },
+        {
+          "word": " 2",
+          "start": 40.38,
+          "end": 40.64,
+          "probability": 0.9889187216758728
+        },
+        {
+          "word": " is",
+          "start": 40.64,
+          "end": 40.84,
+          "probability": 0.9388364553451538
+        },
+        {
+          "word": " 6.",
+          "start": 40.84,
+          "end": 41.26,
+          "probability": 0.9930927753448486
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 2454,
+      "start": 41.64,
+      "end": 49.28,
+      "text": " So, we will write as 6 minus 2 whole square. So, d comes out to be under root of 3 square",
+      "tokens": [
+        51208,
+        407,
+        11,
+        321,
+        486,
+        2464,
+        382,
+        1386,
+        3175,
+        568,
+        1379,
+        3732,
+        13,
+        407,
+        11,
+        274,
+        1487,
+        484,
+        281,
+        312,
+        833,
+        5593,
+        295,
+        805,
+        3732,
+        51616
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.1262755274772644,
+      "compression_ratio": 1.740506329113924,
+      "no_speech_prob": 0.056459616869688034,
+      "words": [
+        {
+          "word": " So,",
+          "start": 41.64,
+          "end": 41.72,
+          "probability": 0.9780550599098206
+        },
+        {
+          "word": " we",
+          "start": 41.8,
+          "end": 41.86,
+          "probability": 0.9944661259651184
+        },
+        {
+          "word": " will",
+          "start": 41.86,
+          "end": 41.98,
+          "probability": 0.985834538936615
+        },
+        {
+          "word": " write",
+          "start": 41.98,
+          "end": 42.16,
+          "probability": 0.997080385684967
+        },
+        {
+          "word": " as",
+          "start": 42.16,
+          "end": 42.4,
+          "probability": 0.9918844699859619
+        },
+        {
+          "word": " 6",
+          "start": 42.4,
+          "end": 42.76,
+          "probability": 0.9916261434555054
+        },
+        {
+          "word": " minus",
+          "start": 42.76,
+          "end": 43.32,
+          "probability": 0.9889801740646362
+        },
+        {
+          "word": " 2",
+          "start": 43.32,
+          "end": 43.76,
+          "probability": 0.9884981513023376
+        },
+        {
+          "word": " whole",
+          "start": 43.76,
+          "end": 44.32,
+          "probability": 0.9948071837425232
+        },
+        {
+          "word": " square.",
+          "start": 44.32,
+          "end": 44.62,
+          "probability": 0.994864284992218
+        },
+        {
+          "word": " So,",
+          "start": 45.06,
+          "end": 45.18,
+          "probability": 0.9795098900794983
+        },
+        {
+          "word": " d",
+          "start": 45.36,
+          "end": 45.42,
+          "probability": 0.8673844933509827
+        },
+        {
+          "word": " comes",
+          "start": 45.42,
+          "end": 45.76,
+          "probability": 0.9336240291595459
+        },
+        {
+          "word": " out",
+          "start": 45.76,
+          "end": 46.12,
+          "probability": 0.9910058975219727
+        },
+        {
+          "word": " to",
+          "start": 46.12,
+          "end": 46.3,
+          "probability": 0.9838594198226929
+        },
+        {
+          "word": " be",
+          "start": 46.3,
+          "end": 46.52,
+          "probability": 0.9592707753181458
+        },
+        {
+          "word": " under",
+          "start": 46.52,
+          "end": 46.98,
+          "probability": 0.981823742389679
+        },
+        {
+          "word": " root",
+          "start": 46.98,
+          "end": 47.2,
+          "probability": 0.9695857763290405
+        },
+        {
+          "word": " of",
+          "start": 47.2,
+          "end": 47.62,
+          "probability": 0.9916535019874573
+        },
+        {
+          "word": " 3",
+          "start": 47.62,
+          "end": 48.78,
+          "probability": 0.8974412083625793
+        },
+        {
+          "word": " square",
+          "start": 48.78,
+          "end": 49.28,
+          "probability": 0.9873708486557007
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "seek": 4928,
+      "start": 49.28,
+      "end": 58.6,
+      "text": " plus 4 square which will be equal to under root of 9 plus 16 which comes out to be under root",
+      "tokens": [
+        50380,
+        1804,
+        1017,
+        3732,
+        597,
+        486,
+        312,
+        2681,
+        281,
+        833,
+        5593,
+        295,
+        1722,
+        1804,
+        3165,
+        597,
+        1487,
+        484,
+        281,
+        312,
+        833,
+        5593,
+        50828
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18508408750806535,
+      "compression_ratio": 1.503875968992248,
+      "no_speech_prob": 0.0036640700418502092,
+      "words": [
+        {
+          "word": " plus",
+          "start": 49.28,
+          "end": 49.88,
+          "probability": 0.3141680359840393
+        },
+        {
+          "word": " 4",
+          "start": 49.88,
+          "end": 50.7,
+          "probability": 0.8714512586593628
+        },
+        {
+          "word": " square",
+          "start": 50.7,
+          "end": 51.34,
+          "probability": 0.7506360411643982
+        },
+        {
+          "word": " which",
+          "start": 51.34,
+          "end": 52.28,
+          "probability": 0.716563880443573
+        },
+        {
+          "word": " will",
+          "start": 52.28,
+          "end": 52.48,
+          "probability": 0.9921303391456604
+        },
+        {
+          "word": " be",
+          "start": 52.48,
+          "end": 52.66,
+          "probability": 0.9643280506134033
+        },
+        {
+          "word": " equal",
+          "start": 52.66,
+          "end": 52.98,
+          "probability": 0.9908660054206848
+        },
+        {
+          "word": " to",
+          "start": 52.98,
+          "end": 53.26,
+          "probability": 0.9964435696601868
+        },
+        {
+          "word": " under",
+          "start": 53.26,
+          "end": 53.5,
+          "probability": 0.9488663077354431
+        },
+        {
+          "word": " root",
+          "start": 53.5,
+          "end": 53.76,
+          "probability": 0.97869873046875
+        },
+        {
+          "word": " of",
+          "start": 53.76,
+          "end": 54.04,
+          "probability": 0.989860475063324
+        },
+        {
+          "word": " 9",
+          "start": 54.04,
+          "end": 54.94,
+          "probability": 0.976251482963562
+        },
+        {
+          "word": " plus",
+          "start": 54.94,
+          "end": 55.62,
+          "probability": 0.9449573159217834
+        },
+        {
+          "word": " 16",
+          "start": 55.62,
+          "end": 56.24,
+          "probability": 0.9958086013793945
+        },
+        {
+          "word": " which",
+          "start": 56.24,
+          "end": 57.0,
+          "probability": 0.8844192624092102
+        },
+        {
+          "word": " comes",
+          "start": 57.0,
+          "end": 57.3,
+          "probability": 0.9831578731536865
+        },
+        {
+          "word": " out",
+          "start": 57.3,
+          "end": 57.6,
+          "probability": 0.9908642172813416
+        },
+        {
+          "word": " to",
+          "start": 57.6,
+          "end": 57.78,
+          "probability": 0.9459114670753479
+        },
+        {
+          "word": " be",
+          "start": 57.78,
+          "end": 57.94,
+          "probability": 0.982475221157074
+        },
+        {
+          "word": " under",
+          "start": 57.94,
+          "end": 58.34,
+          "probability": 0.9981544613838196
+        },
+        {
+          "word": " root",
+          "start": 58.34,
+          "end": 58.6,
+          "probability": 0.9917906522750854
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "seek": 4928,
+      "start": 58.6,
+      "end": 68.18,
+      "text": " 25. So, the answer will be d is equal to 5 units. So, option number c will be the answer.",
+      "tokens": [
+        50828,
+        3552,
+        13,
+        407,
+        11,
+        264,
+        1867,
+        486,
+        312,
+        274,
+        307,
+        2681,
+        281,
+        1025,
+        6815,
+        13,
+        407,
+        11,
+        3614,
+        1230,
+        269,
+        486,
+        312,
+        264,
+        1867,
+        13,
+        51312
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18508408750806535,
+      "compression_ratio": 1.503875968992248,
+      "no_speech_prob": 0.0036640700418502092,
+      "words": [
+        {
+          "word": " 25.",
+          "start": 58.6,
+          "end": 59.32,
+          "probability": 0.9192475080490112
+        },
+        {
+          "word": " So,",
+          "start": 60.08,
+          "end": 60.16,
+          "probability": 0.9779722690582275
+        },
+        {
+          "word": " the",
+          "start": 60.24,
+          "end": 60.38,
+          "probability": 0.9913232326507568
+        },
+        {
+          "word": " answer",
+          "start": 60.38,
+          "end": 60.72,
+          "probability": 0.9952652454376221
+        },
+        {
+          "word": " will",
+          "start": 60.72,
+          "end": 60.96,
+          "probability": 0.9919947385787964
+        },
+        {
+          "word": " be",
+          "start": 60.96,
+          "end": 61.16,
+          "probability": 0.998615026473999
+        },
+        {
+          "word": " d",
+          "start": 61.16,
+          "end": 61.36,
+          "probability": 0.32453563809394836
+        },
+        {
+          "word": " is",
+          "start": 61.36,
+          "end": 61.68,
+          "probability": 0.9506012201309204
+        },
+        {
+          "word": " equal",
+          "start": 61.68,
+          "end": 62.04,
+          "probability": 0.993556559085846
+        },
+        {
+          "word": " to",
+          "start": 62.04,
+          "end": 62.36,
+          "probability": 0.9955126643180847
+        },
+        {
+          "word": " 5",
+          "start": 62.36,
+          "end": 63.42,
+          "probability": 0.9780120849609375
+        },
+        {
+          "word": " units.",
+          "start": 63.42,
+          "end": 64.14,
+          "probability": 0.9833588004112244
+        },
+        {
+          "word": " So,",
+          "start": 64.74,
+          "end": 65.36,
+          "probability": 0.9157996773719788
+        },
+        {
+          "word": " option",
+          "start": 65.4,
+          "end": 65.74,
+          "probability": 0.9714614152908325
+        },
+        {
+          "word": " number",
+          "start": 65.74,
+          "end": 66.06,
+          "probability": 0.9970458149909973
+        },
+        {
+          "word": " c",
+          "start": 66.06,
+          "end": 66.62,
+          "probability": 0.5952963829040527
+        },
+        {
+          "word": " will",
+          "start": 66.62,
+          "end": 66.9,
+          "probability": 0.997583270072937
+        },
+        {
+          "word": " be",
+          "start": 66.9,
+          "end": 67.12,
+          "probability": 0.9982404708862305
+        },
+        {
+          "word": " the",
+          "start": 67.12,
+          "end": 67.36,
+          "probability": 0.9945698380470276
+        },
+        {
+          "word": " answer.",
+          "start": 67.36,
+          "end": 68.18,
+          "probability": 0.9944578409194946
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "seek": 4928,
+      "start": 68.82,
+      "end": 69.8,
+      "text": " Thank you.",
+      "tokens": [
+        51356,
+        1044,
+        291,
+        13,
+        51680
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.18508408750806535,
+      "compression_ratio": 1.503875968992248,
+      "no_speech_prob": 0.0036640700418502092,
+      "words": [
+        {
+          "word": " Thank",
+          "start": 68.82,
+          "end": 69.46,
+          "probability": 0.9893641471862793
+        },
+        {
+          "word": " you.",
+          "start": 69.46,
+          "end": 69.8,
+          "probability": 0.9854977130889893
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

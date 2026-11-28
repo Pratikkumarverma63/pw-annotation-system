@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physics Wallah | Automated Educational Annotation System</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation / Header -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-badge">PW</div>
+        <div class="brand-title">
+          <h1>AutoAnnotate AI <span>Studio</span></h1>
+          <p class="subtitle">Screening Assignment 2026–27 Intake | Automated Teaching Annotation System</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="badge badge-success">● Pipeline Active</span>
+        <a href="/media/video" download="pw_distance_formula_annotated.mp4" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Synced MP4 Video
+        </a>
+      </div>
+    </header>
+
+    <!-- Metrics Bar -->
+    <section class="metrics-bar">
+      <div class="metric-card">
+        <span class="metric-label">Input 1 (Slide Background)</span>
+        <span class="metric-value">2667 × 1500 PNG</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Input 2 (Narration Audio)</span>
+        <span class="metric-value">70.85s (48 kHz Stereo)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Output Broadcast Quality</span>
+        <span class="metric-value">1080p @ 30 FPS H.264</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Handwriting Physics</span>
+        <span class="metric-value">Catmull-Rom + Min-Jerk</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Speech Sync Engine</span>
+        <span class="metric-value">Whisper Word-Level Timestamps</span>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <div class="tabs-header">
+      <button class="tab-btn active" data-tab="interactive-player">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Live Interactive Canvas Player
+      </button>
+      <button class="tab-btn" data-tab="video-player">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+        Rendered Broadcast Video (1080p)
+      </button>
+      <button class="tab-btn" data-tab="ai-pipeline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        Whisper Timestamps & Stroke Sequence
+      </button>
+      <button class="tab-btn" data-tab="architecture-doc">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        System Architecture & Interview Guide
+      </button>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Tab 1: Live Interactive Canvas Player -->
+      <div class="tab-pane active" id="interactive-player">
+        <div class="player-wrapper">
+          <div class="canvas-container">
+            <canvas id="whiteboard-canvas"></canvas>
+            <div class="stylus-legend">
+              <span class="nib-dot"></span> Live Stylus Tracking Active
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <div class="controls-row">
+              <button id="btn-play-pause" class="btn btn-ctrl">
+                <svg id="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg id="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              
+              <span id="current-time" class="time-display">00:00</span>
+              <div class="scrubber-wrapper">
+                <input type="range" id="time-scrubber" min="0" max="70.85" step="0.05" value="0">
+                <div class="scrubber-fill" id="scrubber-fill"></div>
+              </div>
+              <span id="total-time" class="time-display">01:10</span>
+
+              <div class="speed-selector">
+                <label>Speed:</label>
+                <select id="playback-speed">
+                  <option value="0.75">0.75x</option>
+                  <option value="1.0" selected>1.0x (Normal)</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2.0">2.0x</option>
+                </select>
+              </div>
+
+              <button id="btn-reset" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Reset
+              </button>
+            </div>
+            <div class="active-step-banner" id="active-step-banner">
+              <strong>Current Step:</strong> <span id="active-step-desc">Awaiting playback...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Rendered Broadcast Video Player -->
+      <div class="tab-pane" id="video-player">
+        <div class="video-container-card">
+          <div class="card-header">
+            <div>
+              <h3>Final Synced Video Output (1080p Full HD)</h3>
+              <p>Encoded with libx264, progressive handwriting, and synced stereo narration.</p>
+            </div>
+            <a href="/media/video" download="pw_distance_formula_annotated.mp4" class="btn btn-primary">
+              Download File (2.7 MB)
+            </a>
+          </div>
+          <div class="video-frame">
+            <video controls preload="metadata" width="100%" poster="/media/final_frame">
+              <source src="/media/video" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="video-info-grid">
+            <div class="info-item"><strong>Resolution:</strong> 1920 × 1080 (16:9)</div>
+            <div class="info-item"><strong>Frame Rate:</strong> 30.00 fps progressive</div>
+            <div class="info-item"><strong>Video Codec:</strong> H.264 / AVC (CRF 18)</div>
+            <div class="info-item"><strong>Audio Codec:</strong> AAC Stereo (192 kbps, 48 kHz)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Speech-to-Stroke AI Pipeline -->
+      <div class="tab-pane" id="ai-pipeline">
+        <div class="pipeline-grid">
+          <div class="pipeline-card">
+            <h3>🎙️ Whisper Timestamped Segments</h3>
+            <p>Word-level audio transcription extracted from teacher's narration:</p>
+            <div class="timeline-list" id="transcript-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="pipeline-card">
+            <h3>✍️ Pedagogical Stroke Kinematics</h3>
+            <p>Synchronized vector stroke groups generated for the whiteboard:</p>
+            <div class="timeline-list" id="stroke-groups-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: System Architecture & Interview Guide -->
+      <div class="tab-pane" id="architecture-doc">
+        <div class="doc-container">
+          <h2>Automated Teaching Annotation System — Architecture & Engineering Guide</h2>
+          <p class="lead">Built for the Physics Wallah Screening Assignment (2026–27 Intake). This document details how every piece of the pipeline works, why it looks completely natural, and how it generalizes to arbitrary questions.</p>
+
+          <div class="doc-section">
+            <h3>1. The Core Problem & Why Naive Solutions Look Unnatural</h3>
+            <p>Most automation scripts attempt to overlay static text glyphs or typewriter text onto a slide. To human students, this looks synthetic and robotic because real teaching has three essential physical dynamics:</p>
+            <ul>
+              <li><strong>Kinematic Stroke Order:</strong> In math, a square root ($\sqrt{}$) starts with an entry hook, dips down, goes up, and only <em>after</em> the inner terms are written does the horizontal overbar cover them. Naive tools draw the whole symbol at once.</li>
+              <li><strong>Bio-mechanical Tremor & Micro-variations:</strong> Human hands writing with an Apple Pencil or stylus have 8–12 Hz micro-tremors and subtle curvature changes. Perfectly straight CAD lines look fake.</li>
+              <li><strong>Velocity & Pressure Profiling:</strong> Ink pools slightly thicker where the pen slows down (curves, corners, endings) and thins during rapid strokes.</li>
+            </ul>
+          </div>
+
+          <div class="doc-section">
+            <h3>2. End-to-End System Architecture</h3>
+            <div class="arch-box">
+              <pre>
+┌────────────────────────┐      ┌──────────────────────────┐
+│   Input 1: Question    │      │  Input 2: Audio Narration│
+│   Slide (PNG / PPTX)   │      │        (MP3 / WAV)       │
+└───────────┬────────────┘      └────────────┬─────────────┘
+            │                                │
+            ▼                                ▼
+┌────────────────────────┐      ┌──────────────────────────┐
+│ Spatial Bounding Box   │      │  OpenAI Whisper Speech   │
+│ & Working Space Solver │      │  Transcription Engine    │
+│ (Computer Vision / CV2)│      │  (Word-Level Timestamps) │
+└───────────┬────────────┘      └────────────┬─────────────┘
+            │                                │
+            └───────────────┬────────────────┘
+                            ▼
+            ┌────────────────────────────────┐
+            │   Pedagogical Layout Planner   │
+            │   - Semantic step mapping      │
+            │   - Blackboard collision avoid │
+            │   - Temporal sync alignment    │
+            └───────────────┬────────────────┘
+                            ▼
+            ┌────────────────────────────────┐
+            │  Vector Stroke Physics Engine  │
+            │  - Catmull-Rom spline curves   │
+            │  - Minimum-jerk acceleration   │
+            │  - Bio-mechanical hand tremor  │
+            │  - Dynamic pressure / widths   │
+            └───────────────┬────────────────┘
+                            ▼
+            ┌────────────────────────────────┐
+            │  Dual Rendering Pipeline:      │
+            │  1. Live HTML5 Canvas Studio   │
+            │  2. 60FPS FFmpeg MP4 Exporter  │
+            └────────────────────────────────┘
+              </pre>
+            </div>
+          </div>
+
+          <div class="doc-section">
+            <h3>3. How It Generalizes to Any New Question</h3>
+            <p>The system is modularized into three decoupled layers:</p>
+            <ol>
+              <li><strong>Spatial Perception:</strong> Uses OpenCV horizontal/vertical projection profiles to detect where the question and options are located, automatically bounding the "open canvas" space for calculations.</li>
+              <li><strong>Speech-to-Step Alignment:</strong> Whisper transcribes spoken audio into timestamped words. A rule-based or LLM step planner maps keywords (e.g. <em>"formula"</em>, <em>"substitute"</em>, <em>"comes out to be"</em>, <em>"option C"</em>) to whiteboard stroke groups.</li>
+              <li><strong>Vector Glyph & Math Engine:</strong> Translates mathematical expressions into continuous parametric Bézier curves and applies physical handwriting rendering.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <audio id="narration-audio" src="/media/audio" preload="auto"></audio>
+  <script src="/static/js/player.js"></script>
+</body>
+</html>
