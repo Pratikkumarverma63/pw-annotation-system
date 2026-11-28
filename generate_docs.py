@@ -45,11 +45,13 @@ def create_docx(output_path):
 
     # 1. Candidate Contact Information
     doc.add_heading("1. Candidate Information & Contact Details", level=1)
-    contact_table = doc.add_table(rows=4, cols=2)
+    contact_table = doc.add_table(rows=6, cols=2)
     contact_table.alignment = WD_TABLE_ALIGNMENT.CENTER
     contact_data = [
         ("Candidate Name", "Pratik Verma"),
         ("Role Applied", "AI Intern (PhysicsWallah)"),
+        ("Email", "Pratik.varma.sot25@gmail.com"),
+        ("Phone", "+91 6393039616"),
         ("GitHub Profile", "https://github.com/Pratikkumarverma63"),
         ("Project Repository", "https://github.com/Pratikkumarverma63/pw-annotation-system"),
     ]
@@ -284,10 +286,12 @@ def create_pdf(output_path):
     contact_data = [
         [Paragraph("<b>Candidate Name:</b>", table_cell_bold), Paragraph("Pratik Verma", table_cell_style),
          Paragraph("<b>Role Applied:</b>", table_cell_bold), Paragraph("AI Intern (PhysicsWallah)", table_cell_style)],
+        [Paragraph("<b>Email:</b>", table_cell_bold), Paragraph("<a href='mailto:Pratik.varma.sot25@gmail.com'>Pratik.varma.sot25@gmail.com</a>", table_cell_url),
+         Paragraph("<b>Phone:</b>", table_cell_bold), Paragraph("+91 6393039616", table_cell_style)],
         [Paragraph("<b>GitHub Profile:</b>", table_cell_bold), Paragraph("<a href='https://github.com/Pratikkumarverma63'>github.com/Pratikkumarverma63</a>", table_cell_url),
          Paragraph("<b>Repository:</b>", table_cell_bold), Paragraph("<a href='https://github.com/Pratikkumarverma63/pw-annotation-system'>github.com/Pratikkumarverma63/pw-annotation-system</a>", table_cell_url)]
     ]
-    ct = Table(contact_data, colWidths=[100, 165, 95, 170])
+    ct = Table(contact_data, colWidths=[95, 175, 90, 170])
     ct.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
