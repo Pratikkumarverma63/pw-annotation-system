@@ -12,14 +12,6 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls
 
-import os
-import docx
-from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.oxml import parse_xml
-from docx.oxml.ns import nsdecls
-
 from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, HRFlowable
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -30,10 +22,10 @@ def create_docx(output_path):
 
     # Margins
     for s in doc.sections:
-        s.top_margin = Inches(0.75)
-        s.bottom_margin = Inches(0.75)
-        s.left_margin = Inches(0.8)
-        s.right_margin = Inches(0.8)
+        s.top_margin = Inches(0.7)
+        s.bottom_margin = Inches(0.7)
+        s.left_margin = Inches(0.75)
+        s.right_margin = Inches(0.75)
 
     # Title Header
     p_title = doc.add_paragraph()
@@ -44,15 +36,36 @@ def create_docx(output_path):
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     p_sub = doc.add_paragraph()
-    r_sub = p_sub.add_run("Task: Automated Teaching Annotation System (2026–27 Intake)\nCandidate: Pratik Verma | Submission Package & Architecture Report")
+    r_sub = p_sub.add_run("Role: AI Intern | Task: Automated Teaching Annotation System (2026–27 Intake)")
     r_sub.font.size = Pt(11)
     r_sub.font.color.rgb = RGBColor(100, 116, 139)
     p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     doc.add_paragraph("―" * 55).alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-    # 1. Deliverables Table
-    doc.add_heading("1. Submission Deliverables & Access Links", level=1)
+    # 1. Candidate Contact Information
+    doc.add_heading("1. Candidate Information & Contact Details", level=1)
+    contact_table = doc.add_table(rows=4, cols=2)
+    contact_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    contact_data = [
+        ("Candidate Name", "Pratik Verma"),
+        ("Role Applied", "AI Intern (PhysicsWallah)"),
+        ("GitHub Profile", "https://github.com/Pratikkumarverma63"),
+        ("Project Repository", "https://github.com/Pratikkumarverma63/pw-annotation-system"),
+    ]
+    for i, (k, v) in enumerate(contact_data):
+        row = contact_table.rows[i]
+        c0, c1 = row.cells[0], row.cells[1]
+        c0.text = k
+        c1.text = v
+        c0.paragraphs[0].runs[0].bold = True
+        shd0 = parse_xml(f'<w:shd {nsdecls("w")} w:fill="F1F5F9"/>')
+        c0._tc.get_or_add_tcPr().append(shd0)
+
+    doc.add_paragraph()
+
+    # 2. Deliverables Table
+    doc.add_heading("2. Submission Deliverables & Access Links", level=1)
     doc.add_paragraph("All deliverables requested in the screening brief have been engineered, verified, and pushed to production:")
 
     table = doc.add_table(rows=1, cols=3)
@@ -83,8 +96,8 @@ def create_docx(output_path):
         row_cells[1].text = specs
         row_cells[2].text = loc
 
-    # 2. Executive Summary
-    doc.add_heading("2. Executive Summary", level=1)
+    # 3. Executive Summary
+    doc.add_heading("3. Executive Summary", level=1)
     doc.add_paragraph(
         "Currently, Physics Wallah teachers manually annotate question slides on stylus tablets while narrating solutions. "
         "The objective of this challenge is to automate this process end-to-end, taking a static question slide (Input 1) "
@@ -94,8 +107,8 @@ def create_docx(output_path):
         "biological minimum-jerk velocity profiles, neuromuscular micro-jitter, and OpenAI Whisper word-level alignment."
     )
 
-    # 3. Key Innovations
-    doc.add_heading("3. Key Innovations: Why It Looks Completely Natural", level=1)
+    # 4. Key Innovations
+    doc.add_heading("4. Key Innovations: Why It Looks Completely Natural", level=1)
     innovations = [
         ("Kinematic Mathematical Stroke Order", "In human math handwriting, a square root (√) begins with an entry hook, dips down, rises diagonally, and the horizontal overbar is drawn only after the inner terms are written. Similarly, the boxed answer uses 4 distinct strokes with authentic corner overshoots."),
         ("Minimum-Jerk Velocity Profiling", "Upper-limb motor kinematics follow the Minimum-Jerk Trajectory: s(t) = 10t³ - 15t⁴ + 6t⁵. The pen naturally accelerates through sweeps and decelerates into corners and stroke endings."),
@@ -110,8 +123,8 @@ def create_docx(output_path):
         r_bold.bold = True
         p.add_run(desc)
 
-    # 4. Screenshots
-    doc.add_heading("4. Visual Output: Final Annotated Whiteboard", level=1)
+    # 5. Screenshots
+    doc.add_heading("5. Visual Output: Final Annotated Whiteboard", level=1)
     final_img_path = "/Users/pratikverma/pw-annotation-system/output/final_annotated_frame.png"
     if os.path.exists(final_img_path):
         doc.add_picture(final_img_path, width=Inches(6.2))
@@ -120,8 +133,8 @@ def create_docx(output_path):
         p_cap.runs[0].font.size = Pt(9)
         p_cap.runs[0].italic = True
 
-    # 5. Interview Defense Notes
-    doc.add_heading("5. Technical Defense & Interview Preparation", level=1)
+    # 6. Interview Defense Notes
+    doc.add_heading("6. Technical Defense & Interview Preparation", level=1)
     qa_items = [
         ("Q1: How does the system avoid collisions with question text or diagrams?",
          "We use OpenCV horizontal and vertical projection profiles with Otsu thresholding. The algorithm segments the question area on the left (X < 1333) and allocates the entire right canvas (X > 1400) for vertical derivation flow, guaranteeing zero collisions."),
@@ -148,8 +161,8 @@ def create_pdf(output_path):
         pagesize=letter,
         rightMargin=40,
         leftMargin=40,
-        topMargin=40,
-        bottomMargin=40
+        topMargin=36,
+        bottomMargin=36
     )
 
     styles = getSampleStyleSheet()
@@ -158,33 +171,33 @@ def create_pdf(output_path):
         'DocTitle',
         parent=styles['Heading1'],
         fontName='Helvetica-Bold',
-        fontSize=20,
-        leading=24,
+        fontSize=18,
+        leading=22,
         textColor=colors.HexColor('#e11d48'),
-        alignment=1, # Center
-        spaceAfter=4
+        alignment=1,
+        spaceAfter=3
     )
 
     subtitle_style = ParagraphStyle(
         'DocSubtitle',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=10,
-        leading=14,
+        fontSize=9.5,
+        leading=13,
         textColor=colors.HexColor('#64748b'),
         alignment=1,
-        spaceAfter=12
+        spaceAfter=8
     )
 
     h1_style = ParagraphStyle(
         'SectionH1',
         parent=styles['Heading2'],
         fontName='Helvetica-Bold',
-        fontSize=13,
-        leading=17,
+        fontSize=12,
+        leading=15,
         textColor=colors.HexColor('#0f172a'),
-        spaceBefore=14,
-        spaceAfter=6,
+        spaceBefore=10,
+        spaceAfter=5,
         keepWithNext=True
     )
 
@@ -192,28 +205,28 @@ def create_pdf(output_path):
         'BodyDark',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=9.5,
-        leading=13.5,
+        fontSize=8.5,
+        leading=12,
         textColor=colors.HexColor('#334155'),
-        spaceAfter=6
+        spaceAfter=5
     )
 
     bullet_style = ParagraphStyle(
         'BulletStyle',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=9,
-        leading=13,
+        fontSize=8.5,
+        leading=12,
         textColor=colors.HexColor('#1e293b'),
-        leftIndent=15,
-        spaceAfter=4
+        leftIndent=12,
+        spaceAfter=3
     )
 
     table_header_style = ParagraphStyle(
         'TableHeader',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=9,
+        fontSize=8.5,
         leading=11,
         textColor=colors.white
     )
@@ -222,9 +235,18 @@ def create_pdf(output_path):
         'TableCell',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=8.5,
-        leading=11.5,
+        fontSize=8,
+        leading=11,
         textColor=colors.HexColor('#1e293b')
+    )
+
+    table_cell_bold = ParagraphStyle(
+        'TableCellBold',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=8,
+        leading=11,
+        textColor=colors.HexColor('#0f172a')
     )
 
     table_cell_url = ParagraphStyle(
@@ -240,10 +262,10 @@ def create_pdf(output_path):
         'QAQ',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=9.5,
-        leading=13,
+        fontSize=8.5,
+        leading=11.5,
         textColor=colors.HexColor('#1e40af'),
-        spaceBefore=5,
+        spaceBefore=4,
         spaceAfter=2,
         keepWithNext=True
     )
@@ -252,22 +274,44 @@ def create_pdf(output_path):
         'QAA',
         parent=styles['Normal'],
         fontName='Helvetica',
-        fontSize=9,
-        leading=12.5,
+        fontSize=8,
+        leading=11.5,
         textColor=colors.HexColor('#334155'),
-        spaceAfter=6
+        spaceAfter=4
     )
 
     story = []
 
     # Title & Subtitle
     story.append(Paragraph("Physics Wallah — Screening Assignment Submission", title_style))
-    story.append(Paragraph("<b>Task:</b> Automated Teaching Annotation System (2026–27 Intake)<br/><b>Candidate:</b> Pratik Verma | Submission Package & Architecture Report", subtitle_style))
-    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#cbd5e1'), spaceBefore=0, spaceAfter=10))
+    story.append(Paragraph("<b>Role:</b> AI Intern | <b>Task:</b> Automated Teaching Annotation System (2026–27 Intake)", subtitle_style))
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#cbd5e1'), spaceBefore=0, spaceAfter=8))
 
-    # Section 1: Deliverables
-    story.append(Paragraph("1. Submission Deliverables & Production Links", h1_style))
-    story.append(Paragraph("All requirements specified in the screening task have been completed, verified, and pushed to GitHub:", body_style))
+    # Candidate Contact Information Box
+    story.append(Paragraph("1. Candidate Information & Contact Details", h1_style))
+    contact_data = [
+        [Paragraph("<b>Candidate Name:</b>", table_cell_bold), Paragraph("Pratik Verma", table_cell_style),
+         Paragraph("<b>Role Applied:</b>", table_cell_bold), Paragraph("AI Intern (PhysicsWallah)", table_cell_style)],
+        [Paragraph("<b>GitHub Profile:</b>", table_cell_bold), Paragraph("<a href='https://github.com/Pratikkumarverma63'>github.com/Pratikkumarverma63</a>", table_cell_url),
+         Paragraph("<b>Repository:</b>", table_cell_bold), Paragraph("<a href='https://github.com/Pratikkumarverma63/pw-annotation-system'>github.com/Pratikkumarverma63/pw-annotation-system</a>", table_cell_url)]
+    ]
+    ct = Table(contact_data, colWidths=[100, 165, 95, 170])
+    ct.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
+        ('LEFTPADDING', (0, 0), (-1, -1), 6),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
+    ]))
+    story.append(ct)
+    story.append(Spacer(1, 6))
+
+    # Section 2: Deliverables
+    story.append(Paragraph("2. Submission Deliverables & Production Links", h1_style))
+    story.append(Paragraph("All requirements specified in the screening brief have been completed, verified, and pushed to GitHub:", body_style))
 
     table_data = [
         [
@@ -297,23 +341,23 @@ def create_pdf(output_path):
         ]
     ]
 
-    t = Table(table_data, colWidths=[110, 230, 190])
+    t = Table(table_data, colWidths=[105, 235, 190])
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#0f172a')),
         ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
-        ('TOPPADDING', (0, 0), (-1, -1), 5),
-        ('LEFTPADDING', (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ('TOPPADDING', (0, 0), (-1, -1), 4),
+        ('LEFTPADDING', (0, 0), (-1, -1), 5),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 5),
         ('GRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.HexColor('#f8fafc'), colors.white])
     ]))
     story.append(t)
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
 
-    # Section 2: Executive Summary
-    story.append(Paragraph("2. Executive Summary", h1_style))
+    # Section 3: Executive Summary
+    story.append(Paragraph("3. Executive Summary", h1_style))
     story.append(Paragraph(
         "Currently, Physics Wallah teachers manually annotate question slides on stylus tablets while narrating solutions. "
         "The objective of this challenge is to automate this process end-to-end, taking a static question slide (Input 1) "
@@ -325,8 +369,8 @@ def create_pdf(output_path):
         body_style
     ))
 
-    # Section 3: Key Innovations
-    story.append(Paragraph("3. Key Innovations: Natural Human Handwriting", h1_style))
+    # Section 4: Key Innovations
+    story.append(Paragraph("4. Key Innovations: Natural Human Handwriting", h1_style))
     innovations = [
         ("Kinematic Mathematical Stroke Order", "In human math handwriting, a radical (√) begins with an entry hook, dips down, rises diagonally, and the horizontal overbar is drawn only after the inner terms are written. Similarly, the boxed answer uses 4 distinct strokes with authentic corner overshoots."),
         ("Minimum-Jerk Velocity Profiling", "Upper-limb motor kinematics follow Flash & Hogan's Minimum-Jerk Trajectory: s(t) = 10t³ - 15t⁴ + 6t⁵. The pen naturally accelerates through sweeps and decelerates into turns and stroke endings."),
@@ -337,20 +381,20 @@ def create_pdf(output_path):
     for title, desc in innovations:
         story.append(Paragraph(f"• <b>{title}:</b> {desc}", bullet_style))
 
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5))
 
-    # Section 4: Screenshot
-    story.append(Paragraph("4. Visual Output: Final Annotated Whiteboard", h1_style))
+    # Section 5: Screenshot
+    story.append(Paragraph("5. Visual Output: Final Annotated Whiteboard", h1_style))
     final_img_path = "/Users/pratikverma/pw-annotation-system/output/final_annotated_frame.png"
     if os.path.exists(final_img_path):
-        story.append(Image(final_img_path, width=500, height=281))
-        caption_style = ParagraphStyle('Caption', parent=styles['Normal'], fontName='Helvetica-Oblique', fontSize=8, leading=10, textColor=colors.HexColor('#64748b'), alignment=1, spaceBefore=4)
+        story.append(Image(final_img_path, width=490, height=275))
+        caption_style = ParagraphStyle('Caption', parent=styles['Normal'], fontName='Helvetica-Oblique', fontSize=7.5, leading=9.5, textColor=colors.HexColor('#64748b'), alignment=1, spaceBefore=3)
         story.append(Paragraph("Figure 1: Full composite annotated slide showing question underlines, distance formula, 3D note, step simplification, boxed answer, and Option (C) circling.", caption_style))
 
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5))
 
-    # Section 5: Technical Defense & Q&A
-    story.append(Paragraph("5. Technical Defense & Interview Preparation", h1_style))
+    # Section 6: Technical Defense & Q&A
+    story.append(Paragraph("6. Technical Defense & Interview Preparation", h1_style))
     qa_items = [
         ("Q1: How does the system avoid collisions with question text or diagrams?",
          "We use OpenCV horizontal and vertical projection profiles with Otsu thresholding. The algorithm segments the question area on the left (X < 1333) and allocates the entire right canvas (X > 1400) for vertical derivation flow, guaranteeing zero collisions."),
