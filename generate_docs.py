@@ -86,9 +86,9 @@ def create_docx(output_path):
                 r.bold = True
 
     items = [
-        ("1. Final Synced Output Video", "1080p Full HD @ 30 FPS, H.264 + AAC Stereo (70.81s, 2.7 MB)", "https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/annotations_synced.mp4"),
-        ("2. Tool Screen Recording", "1080p Full HD, 30.00s with synced narration audio & UI clicks (1.4 MB)", "https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/tool_process_recording_30s.mp4"),
-        ("3. Live GitHub Repository", "Complete open-source code, assets, and documentation", "https://github.com/Pratikkumarverma63/pw-annotation-system"),
+        ("1. Deliverable 1: Synced Video", "1080p Full HD @ 30 FPS, H.264 + AAC Stereo (70.81s, 2.7 MB)", "Google Drive: https://drive.google.com/file/d/1gDC-GMiy94UVgc0fKWrroRhqDEW2CkXg/view?usp=drive_link\nGitHub Mirror: https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/annotations_synced.mp4"),
+        ("2. Deliverable 2: Tool Recording", "1080p Full HD, 30.00s with synced narration audio & UI clicks (1.4 MB)", "Google Drive: https://drive.google.com/file/d/1m-zHwVTFLEQ0I5Lk3E2jD0UNiIiKLJm7/view?usp=drive_link\nGitHub Mirror: https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/tool_process_recording_30s.mp4"),
+        ("3. Deliverable 2: GitHub Codebase", "Complete open-source code, assets, and documentation", "https://github.com/Pratikkumarverma63/pw-annotation-system"),
         ("4. Interactive Web Studio", "Flask + HTML5 Canvas player with live scrubber & audio sync", "http://localhost:5050 (app.py)")
     ]
 
@@ -318,12 +318,12 @@ def create_pdf(output_path):
         [
             Paragraph("<b>Deliverable 1:</b><br/>Synced Video", table_cell_style),
             Paragraph("1080p Full HD @ 30 FPS, H.264 + AAC Stereo (70.81s, 2.7 MB). Exact speech-synced handwriting.", table_cell_style),
-            Paragraph("<a href='https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/annotations_synced.mp4'>output/annotations_synced.mp4</a>", table_cell_url)
+            Paragraph("<b><a href='https://drive.google.com/file/d/1gDC-GMiy94UVgc0fKWrroRhqDEW2CkXg/view?usp=drive_link'>Google Drive (Primary)</a></b><br/><a href='https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/annotations_synced.mp4'>GitHub Mirror (Raw MP4)</a>", table_cell_url)
         ],
         [
             Paragraph("<b>Deliverable 2:</b><br/>Tool Recording", table_cell_style),
             Paragraph("1080p Full HD, 30.00s with narration audio & UI clicks. Demonstrates scrubber & engine in action.", table_cell_style),
-            Paragraph("<a href='https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/tool_process_recording_30s.mp4'>output/tool_process_recording_30s.mp4</a>", table_cell_url)
+            Paragraph("<b><a href='https://drive.google.com/file/d/1m-zHwVTFLEQ0I5Lk3E2jD0UNiIiKLJm7/view?usp=drive_link'>Google Drive (Primary)</a></b><br/><a href='https://github.com/Pratikkumarverma63/pw-annotation-system/raw/main/output/tool_process_recording_30s.mp4'>GitHub Mirror (Raw MP4)</a>", table_cell_url)
         ],
         [
             Paragraph("<b>Deliverable 2:</b><br/>GitHub Repo", table_cell_style),

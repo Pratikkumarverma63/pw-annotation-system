@@ -5,6 +5,17 @@ An end-to-end automated system that produces natural, human-like handwritten edu
 
 ---
 
+## 📌 Submission Deliverables & Links (Physics Wallah AI Intern Screening)
+
+| Deliverable | Description / Specifications | Primary Link (Google Drive) | Mirror Link (GitHub) |
+| :--- | :--- | :--- | :--- |
+| **Deliverable 1** | **Synced Annotation Video** (1080p Full HD @ 30 FPS, 70.81s, AAC Audio) | [Google Drive Video](https://drive.google.com/file/d/1gDC-GMiy94UVgc0fKWrroRhqDEW2CkXg/view?usp=drive_link) | [Raw MP4](output/annotations_synced.mp4) |
+| **Deliverable 2** | **Tool Screen Recording** (1080p Full HD, 30.00s with narration & UI clicks) | [Google Drive Video](https://drive.google.com/file/d/1m-zHwVTFLEQ0I5Lk3E2jD0UNiIiKLJm7/view?usp=drive_link) | [Raw MP4](output/tool_process_recording_30s.mp4) |
+| **Deliverable 2** | **Complete System Codebase** (Stroke physics, layout engine, Web Studio) | [GitHub Repository](https://github.com/Pratikkumarverma63/pw-annotation-system) | — |
+| **Report** | **Official Submission Document** (Candidate: Pratik Kumar Verma) | [PDF Document](PW_Screening_Assignment_Submission_Pratik_Kumar_Verma.pdf) | [Word DOCX](PW_Screening_Assignment_Submission_Pratik_Kumar_Verma.docx) |
+
+---
+
 ## 🌟 Why This Solution Stands Out (Uniquely Human)
 
 Most candidates build naive solutions that stamp computer font text onto the screen or use rigid robotic vector lines. **AutoAnnotate-AI** was built from the ground up to mirror the exact biophysics and pedagogy of an experienced teacher writing on a stylus tablet (iPad / Wacom):
